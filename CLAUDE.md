@@ -59,7 +59,7 @@ After any commit that adds a file under `backend/alembic/versions/`, run migrati
 cd backend && .venv/bin/alembic upgrade head
 ```
 
-The `.venv` binary reads `DATABASE_URL` from `backend/.env` (production Supabase at `aws-1-ap-northeast-1.pooler.supabase.com`). The `/ship` skill handles this automatically in Step 2b — never skip it.
+The `.venv` binary reads `DATABASE_URL` from `backend/.env`. The `/ship` skill handles this automatically in Step 2b — never skip it.
 
 ### 8. Finance Number Formatting
 - Currency: `toLocaleString("en-US", { style: "currency", currency: "USD" })`
