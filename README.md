@@ -1,29 +1,31 @@
 # Stocky
 
-Stocky is a full-stack AI-powered stock analysis platform. It lets you browse and track stocks, manage a portfolio with sector allocation analysis, and run AI agents that automatically generate deep-dive reports on individual stocks, portfolio health, market opportunities, and sector trends.
+A full-stack portfolio tracker: holdings, watchlists, price alerts, an earnings calendar and a market overview.
 
-## What the App Does
+> **Status: offline and not maintained.** There is no hosted version. The API has **no authentication**: anyone who can
+> reach it can read and change the data. Run it on localhost only, and add authentication before deploying it.
+> AI stock analysis moved to [agentsForStocks](https://github.com/amirge118/agentsForStocks).
 
-### Stock Browser
-Search and view any stock with live market data pulled from Yahoo Finance (price, volume, P/E ratio, market cap, 52-week range, and more). Each stock has a dedicated detail page with key financial metrics.
+## Features
 
-### Portfolio Tracker
-Add holdings to your portfolio and get a real-time sector breakdown showing allocation percentages across sectors (Technology, Healthcare, Finance, etc.) with both a visual chart and a summary table.
+- **Portfolio:** positions, transactions, gain and loss, and a breakdown by sector.
+- **Watchlists:** several ordered lists, with momentum signals.
+- **Alerts:** price conditions with optional Telegram or WhatsApp notifications.
+- **Market and stocks:** indices, top movers, price history and dividends from Yahoo Finance, plus an earnings calendar.
 
-### AI Agent System
-Four background AI agents run on a schedule and can also be triggered manually:
+## Stack
 
-- **Stock Deep Dive** — Comprehensive AI analysis of a specific stock: fundamentals, sentiment, risks, and a buy/hold/sell recommendation.
-- **Portfolio Health** — Reviews your portfolio for diversification, concentration risk, and overall balance, with actionable rebalancing suggestions.
-- **Market Scanner** — Scans the broader market for momentum, volatility signals, and emerging opportunities.
-- **Sector Trend** — Analyzes performance trends across market sectors and highlights which sectors are strengthening or weakening.
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 16, React 19, TanStack Query, Recharts |
+| Backend | FastAPI, SQLAlchemy 2 (async), Alembic |
+| Data | PostgreSQL, Redis |
+| Background jobs | Celery worker and beat |
 
-All agents store their results in the database and cache the latest report in Redis for fast retrieval. The `/agents` dashboard shows the status and latest output of every agent; clicking through shows full report history.
+## Run locally
 
-## AI coding agents
+See [Quick start](docs/setup/QUICK_START.md) and [Docker](docs/setup/DOCKER.md).
 
-Conventions for Cursor, Claude Code, etc.: **[AGENTS.md](AGENTS.md)** → [docs/ai/README.md](docs/ai/README.md).
+## License
 
-**Optional — UI/UX Pro Max (Cursor skill):** design-system search and UX guidance live under `.cursor/skills/ui-ux-pro-max/`. See [docs/ai/ui-ux-pro-max.md](docs/ai/ui-ux-pro-max.md) (does not replace project rules in `frontend/.cursorrules`).
-
-**Optional — Superpowers:** development methodology plugin for Cursor/Claude ([obra/superpowers](https://github.com/obra/superpowers)); install with `/add-plugin superpowers`. Details: [docs/ai/superpowers.md](docs/ai/superpowers.md).
+[MIT](LICENSE)
